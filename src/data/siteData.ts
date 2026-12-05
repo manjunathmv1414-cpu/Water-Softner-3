@@ -1,12 +1,21 @@
+import heroSoftenerImg from '../assets/images/hero_softener_cinematic_1795847060665.jpg';
+import hardWaterScaleImg from '../assets/images/problem_hard_water_scale_1795847060150.jpg';
+import installationSystemImg from '../assets/images/service_installation_system_1795847061472.jpg';
+import technicianMaintenanceImg from '../assets/images/service_technician_maintenance_1795847062110.jpg';
+import resinMediaImg from '../assets/images/service_resin_media_closeup_1795847062330.jpg';
+import valveRepairImg from '../assets/images/service_valve_repair_1795847063905.jpg';
+import residentialBathImg from '../assets/images/residential_modern_bath_1795847062578.jpg';
+import commercialPlantImg from '../assets/images/commercial_water_plant_1795847065083.jpg';
+
 export const SITE_IMAGES = {
-  heroSoftener: '/src/assets/images/hero_softener_cinematic_1795847060665.jpg',
-  hardWaterScale: '/src/assets/images/problem_hard_water_scale_1795847060150.jpg',
-  installationSystem: '/src/assets/images/service_installation_system_1795847061472.jpg',
-  technicianMaintenance: '/src/assets/images/service_technician_maintenance_1795847062110.jpg',
-  resinMedia: '/src/assets/images/service_resin_media_closeup_1795847062330.jpg',
-  valveRepair: '/src/assets/images/service_valve_repair_1795847063905.jpg',
-  residentialBath: '/src/assets/images/residential_modern_bath_1795847062578.jpg',
-  commercialPlant: '/src/assets/images/commercial_water_plant_1795847065083.jpg',
+  heroSoftener: heroSoftenerImg,
+  hardWaterScale: hardWaterScaleImg,
+  installationSystem: installationSystemImg,
+  technicianMaintenance: technicianMaintenanceImg,
+  resinMedia: resinMediaImg,
+  valveRepair: valveRepairImg,
+  residentialBath: residentialBathImg,
+  commercialPlant: commercialPlantImg,
 } as const;
 
 export type ServiceOption =
