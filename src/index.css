@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep-teal: #0F4C5C;
+  --color-deep-teal-dark: #0A3540;
+  --color-deep-teal-ink: #0B2830;
+  --color-soft-aqua: #F1F7F8;
+  --color-burnt-orange: #E36414;
+  --color-burnt-orange-dark: #C8530E;
+  --color-warm-orange: #FB8B24;
+  --color-deep-red: #9A031E;
+  --color-burgundy: #5F0F40;
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-editorial: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #0B2830;
+    background-color: #FFFFFF;
+    scroll-padding-top: 5rem;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #FB8B24;
+    outline-offset: 2px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth compositor-only water flow & filtration motion graphics */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1.2%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes waterStreamDash {
+  0% {
+    stroke-dashoffset: 64;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes floatParticle {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(28px, -48px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes waveShift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 22s ease-in-out infinite;
+}
+
+.animate-water-dash {
+  stroke-dasharray: 8 8;
+  animation: waterStreamDash 1.8s linear infinite;
+}
+
+.animate-water-dash-slow {
+  stroke-dasharray: 10 10;
+  animation: waterStreamDash 3.2s linear infinite;
+}
+
+.animate-particle {
+  animation: floatParticle 7s ease-in-out infinite;
+}
+
+.animate-wave-shift {
+  animation: waveShift 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-water-dash,
+  .animate-water-dash-slow,
+  .animate-particle,
+  .animate-wave-shift {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
